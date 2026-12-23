@@ -34,13 +34,17 @@ export function ContactClient() {
       href: `mailto:${contact.email}`,
       copyable: true,
     },
-    {
-      icon: <PhoneIcon />,
-      label: 'Phone',
-      value: contact.phone,
-      href: `tel:${contact.phone.replace(/\s/g, '')}`,
-      copyable: true,
-    },
+    ...(contact.phone
+      ? [
+          {
+            icon: <PhoneIcon />,
+            label: 'Phone',
+            value: contact.phone,
+            href: `tel:${contact.phone.replace(/\s/g, '')}`,
+            copyable: true,
+          },
+        ]
+      : []),
     {
       icon: <LocationIcon />,
       label: 'Location',

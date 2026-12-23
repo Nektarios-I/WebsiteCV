@@ -28,7 +28,7 @@ const cvData = {
   bio: PERSONAL.bio,
   contact: {
     email: CONTACT.email,
-    phone: CONTACT.phone || undefined,
+    phone: CONTACT.phone,
     location: PERSONAL.location,
     website: CONTACT.website,
     linkedin: CONTACT.linkedin,

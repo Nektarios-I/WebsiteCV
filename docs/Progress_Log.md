@@ -23,7 +23,7 @@
 
 1. **site.config.ts — comprehensive update:**
    - `PERSONAL`: bio synced with cv.json, location → "Nicosia, Cyprus", title simplified to "Computer Science Student"
-   - `CONTACT`: email → `ioannou.nektarios@ucy.ac.cy`, phone → `[removed]`, website → `https://nektarios-i.github.io`, github → `https://github.com/Nektarios-I`, linkedin cleared
+   - `CONTACT`: email → `ioannou.nektarios@ucy.ac.cy`, phone → (removed), website → `https://nektarios-i.github.io`, github → `https://github.com/Nektarios-I`, linkedin cleared
    - `EXPERIENCE`: Replaced single placeholder with 4 real entries (Humeral intern, Humeral freelance, Decathlon, Military)
    - `EDUCATION`: Replaced placeholder with 2 entries (UCY B.Sc. CS, Aradippou HS)
    - `PROJECTS`: Replaced placeholder with 5 real projects (SLJ Pipeline, CMJ Analysis, Kouppi, CV Website, University Projects)

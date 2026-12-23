@@ -66,7 +66,7 @@ export interface PersonalData {
   bio: string;
   contact: {
     email: string;
-    phone: string;
+    phone?: string;
     location: string;
     website: string;
     linkedin: string;

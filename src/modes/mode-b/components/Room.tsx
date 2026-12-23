@@ -2367,9 +2367,11 @@ function Tablet({
           <div style={{ marginBottom: '3px', color: '#bae6fd', fontSize: '6.5px' }}>
             ✉ {contact.email}
           </div>
-          <div style={{ marginBottom: '3px', color: '#bae6fd', fontSize: '6.5px' }}>
-            ☎ {contact.phone}
-          </div>
+          {contact.phone && (
+            <div style={{ marginBottom: '3px', color: '#bae6fd', fontSize: '6.5px' }}>
+              ☎ {contact.phone}
+            </div>
+          )}
           <div style={{ marginBottom: '3px', color: '#bae6fd', fontSize: '6.5px' }}>
             ⌂ {contact.location}
           </div>

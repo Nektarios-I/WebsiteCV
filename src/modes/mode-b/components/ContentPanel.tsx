@@ -466,10 +466,12 @@ function ContactContent() {
             <span className="text-sm">GitHub Profile</span>
           </a>
         )}
-        <div className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 p-3">
-          <span className="text-accent">☎</span>
-          <span className="text-sm text-white/80">{cv.contact.phone}</span>
-        </div>
+        {cv.contact.phone && (
+          <div className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 p-3">
+            <span className="text-accent">☎</span>
+            <span className="text-sm text-white/80">{cv.contact.phone}</span>
+          </div>
+        )}
         <div className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 p-3">
           <span className="text-accent">⌂</span>
           <span className="text-sm text-white/80">{cv.contact.location}</span>

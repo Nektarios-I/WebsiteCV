@@ -45,7 +45,7 @@ export const CONTACT = {
   email: 'ioannou.nektarios@ucy.ac.cy',
 
   /** Your phone number (optional, leave empty string to hide) */
-  phone: '[removed]',
+  phone: '',
 
   /** Your personal website URL (this site!) */
   website: 'https://website-cv-rho.vercel.app',
