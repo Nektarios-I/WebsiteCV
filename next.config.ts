@@ -1,56 +1,25 @@
 import type { NextConfig } from 'next';
-import createMDX from '@next/mdx';
-import bundleAnalyzer from '@next/bundle-analyzer';
 
-const withBundleAnalyzer = bundleAnalyzer({
-  enabled: process.env.ANALYZE === 'true',
-});
+/** Old section pages now live on the single CV page. */
+const MOVED: Record<string, string> = {
+  '/minimalist': '/cv',
+  '/about': '/cv#about',
+  '/experience': '/cv#experience',
+  '/projects': '/cv#projects',
+  '/skills': '/cv#skills',
+  '/contact': '/cv#contact',
+};
 
 const nextConfig: NextConfig = {
-  // Enable MDX pages
-  pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
-
-  // Performance & security
   poweredByHeader: false,
   reactStrictMode: true,
-
-  // Image optimization
-  images: {
-    formats: ['image/avif', 'image/webp'],
-  },
-
-  // Webpack config for 3D assets (WASM support for Rapier physics)
-  webpack: (config, { isServer }) => {
-    // WASM support for @react-three/rapier
-    config.experiments = {
-      ...config.experiments,
-      asyncWebAssembly: true,
-    };
-
-    // GLSL shader support
-    config.module.rules.push({
-      test: /\.(glsl|vs|fs|vert|frag)$/,
-      type: 'asset/source',
-    });
-
-    // Fix for WASM files in server-side rendering
-    if (isServer) {
-      config.output.webassemblyModuleFilename =
-        './../static/wasm/[modulehash].wasm';
-    } else {
-      config.output.webassemblyModuleFilename = 'static/wasm/[modulehash].wasm';
-    }
-
-    return config;
+  async redirects() {
+    return Object.entries(MOVED).map(([source, destination]) => ({
+      source,
+      destination,
+      permanent: true,
+    }));
   },
 };
 
-const withMDX = createMDX({
-  extension: /\.mdx?$/,
-  options: {
-    remarkPlugins: [],
-    rehypePlugins: [],
-  },
-});
-
-export default withBundleAnalyzer(withMDX(nextConfig));
+export default nextConfig;

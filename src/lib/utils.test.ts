@@ -1,81 +1,34 @@
-/**
- * Unit Tests for lib/utils.ts
- *
- * Tests the utility functions: cn, formatDate, fallback
- */
+import { describe, expect, it } from 'vitest';
 
-import { describe, it, expect } from 'vitest';
-import { cn, formatDate, fallback } from '@/lib/utils';
+import { cn, formatDate, formatRange } from './utils';
 
-describe('cn (class name merger)', () => {
-  it('merges multiple class strings', () => {
-    const result = cn('px-4', 'py-2', 'bg-white');
-    expect(result).toBe('px-4 py-2 bg-white');
-  });
-
-  it('handles conditional classes', () => {
-    const isActive = true;
-    const result = cn('base', isActive && 'active');
-    expect(result).toBe('base active');
-  });
-
-  it('filters out falsy values', () => {
-    const result = cn('base', false && 'never', null, undefined, 'always');
-    expect(result).toBe('base always');
-  });
-
-  it('resolves Tailwind conflicts (last wins)', () => {
-    const result = cn('px-4 py-2', 'px-6');
-    expect(result).toBe('py-2 px-6');
-  });
-
-  it('handles empty input', () => {
-    const result = cn();
-    expect(result).toBe('');
+describe('cn', () => {
+  it('drops falsy values and resolves Tailwind conflicts', () => {
+    expect(cn('px-4 py-2', false, undefined, 'px-6')).toBe('py-2 px-6');
   });
 });
 
 describe('formatDate', () => {
-  it('formats a date string with defaults', () => {
-    const result = formatDate('2024-01-15');
-    expect(result).toBe('January 2024');
+  it('formats YYYY-MM without shifting the month', () => {
+    expect(formatDate('2026-01')).toBe('Jan 2026');
+    expect(formatDate('2025-12')).toBe('Dec 2025');
   });
 
-  it('formats a Date object', () => {
-    const date = new Date('2024-06-20');
-    const result = formatDate(date);
-    expect(result).toBe('June 2024');
-  });
-
-  it('respects custom options', () => {
-    const result = formatDate('2024-01-15', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    });
-    expect(result).toBe('Jan 15, 2024');
+  it('leaves other text unchanged', () => {
+    for (const text of ['Present', 'Summer 2024', '2026', '2026-13']) {
+      expect(formatDate(text)).toBe(text);
+    }
   });
 });
 
-describe('fallback', () => {
-  it('returns value when defined', () => {
-    const result = fallback('hello', 'default');
-    expect(result).toBe('hello');
+describe('formatRange', () => {
+  it('joins both ends', () => {
+    expect(formatRange('2026-06', '2026-08')).toBe('Jun 2026 – Aug 2026');
+    expect(formatRange('2022-09', 'Present')).toBe('Sep 2022 – Present');
   });
 
-  it('returns default for undefined', () => {
-    const result = fallback(undefined, 'default');
-    expect(result).toBe('default');
-  });
-
-  it('returns default for null', () => {
-    const result = fallback(null, 'default');
-    expect(result).toBe('default');
-  });
-
-  it('returns falsy values that are not null/undefined', () => {
-    expect(fallback(0, 10)).toBe(0);
-    expect(fallback('', 'default')).toBe('');
-    expect(fallback(false, true)).toBe(false);
+  it('copes with missing ends', () => {
+    expect(formatRange('Summer 2024')).toBe('Summer 2024');
+    expect(formatRange()).toBe('');
   });
 });

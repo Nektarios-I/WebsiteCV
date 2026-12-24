@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist } from 'next/font/google';
+import type { ReactNode } from 'react';
+
 import './globals.css';
 
+import { PERSONAL } from '../../site.config';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { SkipLink } from '@/components/ui/SkipLink';
 import { SITE } from '@/lib/constants';
 
 const geistSans = Geist({
@@ -12,59 +14,31 @@ const geistSans = Geist({
   display: 'swap',
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-  display: 'swap',
-});
-
 export const metadata: Metadata = {
-  title: {
-    default: SITE.NAME,
-    template: `%s | ${SITE.NAME}`,
-  },
-  description: SITE.DESCRIPTION,
-  metadataBase: new URL(SITE.URL),
+  title: { default: SITE.title, template: `%s | ${PERSONAL.name}` },
+  description: SITE.description,
+  metadataBase: new URL(SITE.url),
+  authors: [{ name: PERSONAL.name }],
   openGraph: {
-    title: SITE.NAME,
-    description: SITE.DESCRIPTION,
-    url: SITE.URL,
-    siteName: SITE.NAME,
+    siteName: PERSONAL.name,
     locale: 'en_US',
     type: 'website',
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: SITE.NAME,
-    description: SITE.DESCRIPTION,
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true },
-  },
+  twitter: { card: 'summary_large_image' },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
-  ],
-  width: 'device-width',
-  initialScale: 1,
-};
+export const viewport: Viewport = { themeColor: '#0c0e11' };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <SkipLink />
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className={`${geistSans.variable} antialiased`}>
+        <a
+          href="#main-content"
+          className="bg-accent text-accent-foreground sr-only z-[100] rounded-lg px-4 py-2 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        >
+          Skip to main content
+        </a>
         <JsonLd type="WebSite" />
         {children}
       </body>

@@ -49,3 +49,7 @@ NektariosCV_Text.txt
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright
+/test-results/
+/playwright-report/

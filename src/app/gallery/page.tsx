@@ -1,18 +1,18 @@
-/**
- * Mode C Page — /gallery
- *
- * Server Component that exports metadata for SEO.
- * The ModeCLoader client component handles dynamic import with ssr: false.
- */
+import type { Metadata } from 'next';
 
-import { ModeCLoader } from '@/components/loaders/ModeCLoader';
+import { PERSONAL } from '../../../site.config';
+import { GalleryLoader } from '@/modes/gallery/GalleryLoader';
 
-export const metadata = {
-  title: 'The Digital Art Gallery',
-  description:
-    'Explore a 3D museum gallery showcasing portfolio content as interactive art exhibits.',
+export const metadata: Metadata = {
+  title: 'The gallery',
+  description: `Walk through a 3D museum of ${PERSONAL.name}'s projects, experience and studies.`,
 };
 
 export default function GalleryPage() {
-  return <ModeCLoader />;
+  return (
+    <>
+      <h1 className="sr-only">{PERSONAL.name}: the gallery</h1>
+      <GalleryLoader />
+    </>
+  );
 }

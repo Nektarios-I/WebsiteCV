@@ -1,31 +1,20 @@
-/**
- * useMediaQuery — SSR-safe media query hook
- *
- * Returns true when the given CSS media query matches.
- * Falls back to `false` during SSR / first render to avoid hydration mismatch.
- */
-
 'use client';
 
-import { useSyncExternalStore, useCallback } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
-function getServerSnapshot(): boolean {
-  return false;
-}
-
+/** Subscribes to a CSS media query. Returns false during server rendering. */
 export function useMediaQuery(query: string): boolean {
   const subscribe = useCallback(
-    (callback: () => void) => {
-      const mql = window.matchMedia(query);
-      mql.addEventListener('change', callback);
-      return () => mql.removeEventListener('change', callback);
+    (onChange: () => void) => {
+      const list = window.matchMedia(query);
+      list.addEventListener('change', onChange);
+      return () => list.removeEventListener('change', onChange);
     },
     [query],
   );
-
-  const getSnapshot = useCallback(() => {
-    return window.matchMedia(query).matches;
-  }, [query]);
-
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
 }

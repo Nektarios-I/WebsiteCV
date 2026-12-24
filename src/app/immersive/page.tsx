@@ -1,18 +1,18 @@
-/**
- * Mode B Page — /immersive
- *
- * The ModeBLoader client component handles dynamic import with ssr: false.
- * This page remains a Server Component so metadata can be exported.
- */
+import type { Metadata } from 'next';
 
-import { ModeBLoader } from '@/components/loaders/ModeBLoader';
+import { PERSONAL } from '../../../site.config';
+import { DeskLoader } from '@/modes/desk/DeskLoader';
 
-export const metadata = {
-  title: 'Immersive 3D Experience',
-  description:
-    'An interactive 3D portfolio experience built with React Three Fiber.',
+export const metadata: Metadata = {
+  title: 'My desk in 3D',
+  description: `Look around a 3D workspace and read about ${PERSONAL.name}.`,
 };
 
-export default function ImmersivePage() {
-  return <ModeBLoader />;
+export default function DeskPage() {
+  return (
+    <>
+      <h1 className="sr-only">{PERSONAL.name}: my desk in 3D</h1>
+      <DeskLoader />
+    </>
+  );
 }

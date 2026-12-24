@@ -1,399 +1,292 @@
 /**
- * ═══════════════════════════════════════════════════════════════════════════
- *                    🎨 SITE CONFIGURATION — EDIT ME! 🎨
- * ═══════════════════════════════════════════════════════════════════════════
+ * Site content: the single source of truth for every page and 3D scene.
  *
- * This is the SINGLE FILE where you configure ALL your personal information.
- * Everything you see on your portfolio website comes from this file.
- *
- * HOW TO USE:
- * 1. Replace all placeholder values with your real information
- * 2. Save the file
- * 3. Run `pnpm dev` to see your changes
- * 4. Deploy when ready!
- *
- * ═══════════════════════════════════════════════════════════════════════════
+ * Edit this file, commit, and push to `main`; Vercel redeploys automatically.
+ * Content mirrors the base CV. Links to private repositories are left out on
+ * purpose because visitors would only see a 404.
  */
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 👤 PERSONAL INFORMATION
-// ─────────────────────────────────────────────────────────────────────────────
+import type {
+  EducationEntry,
+  ExperienceEntry,
+  ProjectEntry,
+  SkillGroup,
+  ThesisEntry,
+} from './src/types';
 
 export const PERSONAL = {
-  /** Your full name (shown in hero, metadata, etc.) */
   name: 'Nektarios Ioannou',
-
-  /** Your professional title (e.g., "Full Stack Developer", "UX Designer") */
   title: 'Computer Science Student',
-
-  /** A short bio/summary about yourself (2-4 sentences) */
-  bio: `Computer Science student at the University of Cyprus, passionate about solving complex and intricate problems through well-crafted, impactful software. Deeply interested in Artificial Intelligence and its application to real-world challenges, with hands-on experience building and deploying end-to-end machine learning pipelines. Eager to explore new areas of Computer Science both theoretically and practically and contribute to projects that make a meaningful difference.`,
-
-  /** Your profile photo (place in public/images/ folder) */
-  photo: '/images/profile.webp',
-
-  /** Your location (city, country) */
-  location: 'Nicosia, Cyprus',
+  tagline: 'Machine learning, data and reliable software.',
+  bio: 'Fourth-year bachelor student in Computer Science at the University of Cyprus (GPA 9.5 / 10), driven by curiosity, discipline, and a genuine passion for solving hard problems. I enjoy turning complex ideas into useful, productive tools and reliable systems, whether that means working through theoretical questions in my thesis, building practical software from scratch, or ideally combining both.',
+  goal: 'My goal is to pursue research-oriented postgraduate studies while contributing to industry engineering teams.',
+  location: 'Larnaca, Cyprus',
 } as const;
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 📧 CONTACT & SOCIAL LINKS
-// ─────────────────────────────────────────────────────────────────────────────
 
 export const CONTACT = {
-  /** Your email address */
   email: 'ioannou.nektarios@ucy.ac.cy',
-
-  /** Your phone number (optional, leave empty string to hide) */
-  phone: '',
-
-  /** Your personal website URL (this site!) */
-  website: 'https://website-cv-rho.vercel.app',
-
-  /** LinkedIn profile URL */
-  linkedin: '',
-
-  /** GitHub profile URL */
+  linkedin: 'https://www.linkedin.com/in/nektarios-ioannou',
   github: 'https://github.com/Nektarios-I',
-
-  /** Twitter/X profile URL (optional, leave empty string to hide) */
-  twitter: '',
-
-  /** Other social links (optional) */
-  dribbble: '',
-  behance: '',
-  youtube: '',
 } as const;
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 💼 WORK EXPERIENCE
-// ─────────────────────────────────────────────────────────────────────────────
-// Add your jobs in REVERSE chronological order (newest first)
-
-export const EXPERIENCE = [
-  {
-    id: 'exp-humeral-intern',
-    company: 'Humeral',
-    role: 'Software Engineering Intern',
-    startDate: '2024-06',
-    endDate: '2024-08',
-    location: 'Remote / Cyprus',
-    description:
-      'Designed and implemented an end-to-end machine learning pipeline to predict Standing Long Jump distance from video data.',
-    highlights: [
-      'Designed and implemented an end-to-end ML pipeline to predict Standing Long Jump (SLJ) distance from video data, applying state-of-the-art pose estimation and regression techniques',
-      'Processed and engineered features from raw motion-capture datasets, improving model accuracy through iterative experimentation with multiple ML architectures',
-      'Delivered a fully documented, reproducible pipeline within a 3-month internship cycle, collaborating closely with a medical researcher to validate results against clinical benchmarks',
-    ],
-    technologies: [
-      'Python',
-      'Scikit-learn',
-      'Pose Estimation',
-      'Machine Learning',
-      'Data Engineering',
-    ],
-    companyUrl: '',
-  },
-  {
-    id: 'exp-humeral-freelance',
-    company: 'Humeral',
-    role: 'ML Research Collaborator (Freelance)',
-    startDate: '2023',
-    endDate: '2023',
-    location: 'Remote / Cyprus',
-    description:
-      'Collaborated with a mechanical engineer and medical doctor to build, train, and evaluate machine learning models for sports science research.',
-    highlights: [
-      'Built, trained, and evaluated machine learning models analysing human jumping motion (CMJ) for sports science research',
-      "Integrated a voice-command feature into the company's web platform using NLP intent-recognition models, enabling hands-free navigation for end users",
-    ],
-    technologies: ['Python', 'Machine Learning', 'NLP', 'Data Analysis'],
-    companyUrl: '',
-  },
-  {
-    id: 'exp-decathlon',
-    company: 'Decathlon',
-    role: 'Sales Assistant',
-    startDate: '2023-06',
-    endDate: '2023-08',
-    location: 'Larnaca, Cyprus',
-    description:
-      'Developed customer communication and coordination skills in a high-traffic retail environment, gaining practical understanding of team operations and professional hierarchy.',
-    highlights: [
-      'Developed strong customer communication and coordination skills in a high-traffic retail environment',
-    ],
-    technologies: [],
-    companyUrl: 'https://www.decathlon.com',
-  },
-  {
-    id: 'exp-military',
-    company: 'Cyprus National Army',
-    role: 'Military Service',
-    startDate: '2022',
-    endDate: '2023',
-    location: 'Cyprus',
-    description:
-      'Completed mandatory national service; strengthened discipline, adaptability under pressure, and the ability to operate effectively within structured team environments.',
-    highlights: [
-      'Strengthened discipline, adaptability under pressure, and effective teamwork within structured environments',
-    ],
-    technologies: [],
-    companyUrl: '',
-  },
-] as const;
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 🎓 EDUCATION
-// ─────────────────────────────────────────────────────────────────────────────
-
-export const EDUCATION = [
-  {
-    id: 'edu-ucy',
-    institution: 'University of Cyprus',
-    degree: 'Bachelor of Science',
-    field: 'Computer Science',
-    startDate: '2022-09',
-    endDate: 'Present',
-    gpa: '9.5 / 10',
-    description:
-      'Relevant Coursework: Data Structures & Algorithms, Object-Oriented Programming, Databases, Operating Systems, Computer Architecture, Discrete Mathematics, Software Engineering, Machine Learning.',
-  },
-  {
-    id: 'edu-highschool',
-    institution: 'Aradippou High School',
-    degree: 'Apolytirion',
-    field: 'General Studies',
-    startDate: '2016-09',
-    endDate: '2022-06',
-    gpa: '19.90 / 20',
-    description:
-      'Graduated with distinction from Aradippou High School in Larnaca, Cyprus.',
-  },
-] as const;
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 🚀 PROJECTS
-// ─────────────────────────────────────────────────────────────────────────────
-// Featured projects appear first. Add your best work!
-
-export const PROJECTS = [
-  {
-    id: 'project-slj',
-    title: 'SLJ Prediction Pipeline',
-    description:
-      'End-to-end ML pipeline predicting Standing Long Jump distance from raw video input using computer vision and machine learning.',
-    longDescription:
-      'Built a complete, production-ready pipeline that predicts Standing Long Jump (SLJ) distance from raw video input using modern computer vision and machine learning methods. Achieved strong predictive accuracy through systematic feature engineering and model evaluation across multiple regression architectures. Developed during internship at Humeral.',
-    category: 'ml',
-    technologies: [
-      'Python',
-      'Scikit-learn',
-      'Pose Estimation',
-      'Machine Learning',
-    ],
-    image: '/images/projects/slj.webp',
-    liveUrl: '',
-    githubUrl: '',
-    featured: true,
-    date: '2024',
-  },
-  {
-    id: 'project-cmj',
-    title: 'CMJ Jump Analysis',
-    description:
-      'ML models analysing Counter-Movement Jump biomechanics for sports science research.',
-    longDescription:
-      'Developed and evaluated machine learning models to analyse Counter-Movement Jump (CMJ) biomechanics, contributing to a sports science research study. Processed raw sensor and video data to extract meaningful motion features used for model training and evaluation.',
-    category: 'ml',
-    technologies: ['Python', 'Machine Learning', 'Data Analysis'],
-    image: '/images/projects/cmj.webp',
-    liveUrl: '',
-    githubUrl: '',
-    featured: true,
-    date: '2023',
-  },
-  {
-    id: 'project-kouppi',
-    title: 'Kouppi – Card Game Web App',
-    description:
-      'Fully interactive browser-based card game with game logic, UI state management, and responsive design.',
-    longDescription:
-      'Designed and developed a fully interactive browser-based card game from scratch, implementing game logic, UI state management, and responsive design. Demonstrates ability to independently deliver a complete, user-facing product end-to-end.',
-    category: 'web',
-    technologies: ['HTML', 'CSS', 'JavaScript'],
-    image: '/images/projects/kouppi.webp',
-    liveUrl: '',
-    githubUrl: '',
-    featured: false,
-    date: '2024',
-  },
-  {
-    id: 'project-cv-website',
-    title: 'Interactive CV Website',
-    description:
-      'Personal interactive CV presented as an engaging, structured 3D gallery experience.',
-    longDescription:
-      'Built and deployed a personal interactive CV as a website, presenting professional experience and projects in an engaging, structured web format with a 3D gallery mode featuring explorable rooms, animated robot character, and interactive exhibits.',
-    category: 'web',
-    technologies: [
-      'Next.js',
-      'React',
-      'TypeScript',
-      'Three.js',
-      'Tailwind CSS',
-    ],
-    image: '/images/projects/cv-website.webp',
-    liveUrl: 'https://website-cv-rho.vercel.app',
-    githubUrl: 'https://github.com/Nektarios-I',
-    featured: true,
-    date: '2025',
-  },
-  {
-    id: 'project-university',
-    title: 'University CS Projects',
-    description:
-      'Academic projects spanning algorithms, data structures, database design, and object-oriented systems.',
-    longDescription:
-      'Completed a range of academic projects spanning algorithms, data structures, database design, and object-oriented systems as part of the B.Sc. curriculum at the University of Cyprus. Covers topics including sorting algorithms, graph traversal, SQL database design, and OOP design patterns.',
-    category: 'other',
-    technologies: ['Java', 'C', 'SQL', 'Various'],
-    image: '/images/projects/university.webp',
-    liveUrl: '',
-    githubUrl: '',
-    featured: false,
-    date: '2022 – Present',
-  },
-] as const;
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 🛠 SKILLS
-// ─────────────────────────────────────────────────────────────────────────────
-// Group your skills by category. Proficiency: "beginner" | "intermediate" | "advanced" | "expert"
-
-export const SKILLS = [
-  {
-    category: 'Proficient',
-    skills: [
-      { name: 'Java', proficiency: 'expert' },
-      { name: 'Machine Learning', proficiency: 'expert' },
-      { name: 'Python', proficiency: 'expert' },
-    ],
-  },
-  {
-    category: 'Familiar',
-    skills: [
-      { name: 'C', proficiency: 'advanced' },
-      { name: 'SQL & Databases', proficiency: 'advanced' },
-      { name: 'HTML/CSS/JavaScript', proficiency: 'advanced' },
-    ],
-  },
-  {
-    category: 'Exposure',
-    skills: [
-      { name: 'Computer Architecture', proficiency: 'intermediate' },
-      { name: 'OS Fundamentals', proficiency: 'intermediate' },
-    ],
-  },
-  {
-    category: 'Soft Skills',
-    skills: [
-      { name: 'Problem-solving', proficiency: 'expert' },
-      { name: 'Analytical Thinking', proficiency: 'expert' },
-      { name: 'Team Collaboration', proficiency: 'advanced' },
-      { name: 'Communication', proficiency: 'advanced' },
-      { name: 'Adaptability', proficiency: 'advanced' },
-    ],
-  },
-] as const;
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 🌐 SITE CONFIGURATION
-// ─────────────────────────────────────────────────────────────────────────────
 
 export const SITE_CONFIG = {
-  /** Site title (shown in browser tab) */
-  title: `${PERSONAL.name} — CV`,
-
-  /** Site description (for SEO) */
-  description: `${PERSONAL.name}'s interactive CV website. ${PERSONAL.title} at the University of Cyprus.`,
-
-  /** Your domain (used for sitemap, OG images) */
+  title: `${PERSONAL.name} | ${PERSONAL.title}`,
+  description:
+    'Interactive CV of Nektarios Ioannou, Computer Science student at the University of Cyprus working on machine learning, data and software engineering.',
   url: 'https://website-cv-rho.vercel.app',
-
-  /** Default language */
-  language: 'en',
-
-  /** Theme color (hex) */
-  themeColor: '#14b8a6', // Teal accent
-
-  /** Enable/disable sections */
-  sections: {
-    about: true,
-    experience: true,
-    projects: true,
-    skills: true,
-    education: true,
-    contact: true,
-    certifications: true,
-  },
 } as const;
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 📊 CERTIFICATIONS (Optional)
-// ─────────────────────────────────────────────────────────────────────────────
-
-export const CERTIFICATIONS = [
-  {
-    id: 'cert-frontend',
-    name: 'Frontend Web Development Certificate',
-    issuer: 'Professional Certification',
-    date: '',
-    url: '',
-    badge: '',
-  },
-  {
-    id: 'cert-ielts',
-    name: 'IELTS – English Proficiency Certificate',
-    issuer: 'British Council / IDP',
-    date: '',
-    url: '',
-    badge: '',
-  },
-  {
-    id: 'cert-bouzouki',
-    name: 'Bouzouki Performance Degree',
-    issuer: 'Music Conservatory',
-    date: '',
-    url: '',
-    badge: '',
-  },
-] as const;
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 💬 TESTIMONIALS (Optional)
-// ─────────────────────────────────────────────────────────────────────────────
-
-export const TESTIMONIALS = [
-  // {
-  //   id: 'testimonial-1',
-  //   quote: 'Amazing developer, highly recommended!',
-  //   author: 'John Doe',
-  //   role: 'CTO at TechCorp',
-  //   avatar: '/images/testimonials/john.webp',
-  // },
-] as const;
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 📝 RESUME/CV DOWNLOAD
-// ─────────────────────────────────────────────────────────────────────────────
-
+/** Public CV download. The phone number is intentionally not in this file. */
 export const RESUME = {
-  /** Enable resume download button */
-  enabled: true,
-
-  /** Path to your PDF resume (place in public/ folder) */
-  file: '/resume.pdf',
-
-  /** Button text */
-  buttonText: 'Download Resume',
+  file: '/Nektarios_Ioannou_CV.pdf',
+  label: 'Download CV',
 } as const;
+
+/** Newest first. Dates are YYYY-MM, a plain year, or free text. */
+export const EXPERIENCE: ExperienceEntry[] = [
+  {
+    id: 'hfm-bi',
+    company: 'HFM',
+    role: 'Business Intelligence Intern',
+    startDate: '2026-06',
+    endDate: '2026-08',
+    location: 'Larnaca, Cyprus',
+    summary:
+      'Automation, documentation and monitoring tools for a business intelligence team.',
+    highlights: [
+      'Developed automation workflows in Microsoft Fabric and Python notebooks for BI documentation, data-quality processes, and cloud-job monitoring.',
+      'Built a glossary synchronisation tool that compared business terms with Power BI data-model elements using string-similarity methods and LLM-assisted description generation.',
+      'Created a Power BI report-documentation tool that extracted report metadata and visual configuration and generated standardised documentation.',
+      'Designed a cost-conscious monitoring solution using Fabric REST APIs, scheduled notebooks, custom metadata tables, and Power BI dashboards.',
+      'Presented the work, prepared handover documentation, and worked with teammates to check outputs and improve usability.',
+    ],
+    technologies: ['Microsoft Fabric', 'Python', 'Power BI', 'REST APIs'],
+  },
+  {
+    id: 'humeral-intern',
+    company: 'Humeral',
+    role: 'ML Research and Full End-to-End Implementation Intern',
+    startDate: '2025-06',
+    endDate: '2025-08',
+    location: 'Remote / Cyprus',
+    summary:
+      'Estimating Standing Long Jump distance from inertial sensor and video data.',
+    highlights: [
+      'Developed an ML approach to estimate Standing Long Jump distance from inertial sensor and video data, working with limited training data and computing resources.',
+      'Designed and ran experiments in TensorFlow and scikit-learn to compare pose-estimation and regression approaches and assess model performance.',
+      'Processed movement signals, extracted features through signal processing and feature extraction (filtering, windowing and PCA), visualised results, and documented findings.',
+      'Built a simple interface to run the full workflow.',
+    ],
+    technologies: ['Python', 'TensorFlow', 'scikit-learn', 'Signal processing'],
+  },
+  {
+    id: 'humeral-research',
+    company: 'Humeral',
+    role: 'Machine Learning Research Collaborator',
+    startDate: 'Summer 2024',
+    location: 'Remote / Cyprus',
+    summary: 'Machine learning models for Counter-Movement Jump analysis.',
+    highlights: [
+      'Worked with a sports-science research team to build, train, and evaluate machine learning models for Counter-Movement Jump analysis.',
+      'Processed motion data from sensors and video, engineered features, and supported model development and evaluation.',
+    ],
+    technologies: ['Python', 'scikit-learn', 'Feature engineering'],
+  },
+];
+
+export const THESIS: ThesisEntry = {
+  id: 'thesis-chase',
+  title: 'Chase Termination in Ontologies',
+  subtitle: 'Undergraduate thesis',
+  startDate: '2026',
+  endDate: 'Present',
+  topics: ['Ontologies', 'Knowledge representation', 'Database theory'],
+  highlights: [
+    'Working on the Chase Termination Problem, focusing on fairness conditions on TGDs (tuple-generating dependencies).',
+    'The research is ongoing; no main result is claimed yet.',
+  ],
+};
+
+export const EDUCATION: EducationEntry[] = [
+  {
+    id: 'ucy',
+    institution: 'University of Cyprus',
+    degree: 'B.Sc. in Computer Science',
+    startDate: '2022-09',
+    endDate: 'Present',
+    location: 'Nicosia, Cyprus',
+    grade: 'GPA 9.5 / 10',
+    coursework: [
+      'Data Structures and Algorithms',
+      'Object-Oriented Programming',
+      'Software Engineering',
+      'Practical Databases',
+      'Artificial Intelligence',
+      'Machine Learning',
+      'Operating Systems',
+      'Computer Architecture',
+      'Database Theory and Ontologies',
+      'Distributed Systems',
+      'Security',
+      'Theory of Computation',
+      'Parallel Programming',
+    ],
+  },
+  {
+    id: 'aradippou',
+    institution: 'Aradippou High School',
+    degree: 'Apolytirion',
+    location: 'Larnaca, Cyprus',
+    grade: 'Grade 19.90 / 20',
+  },
+];
+
+export const PROJECTS: ProjectEntry[] = [
+  {
+    id: 'acp',
+    title: 'Agent Control Plane',
+    description:
+      'An orchestration system for bounded coding tasks between worker agents and reviewer agents.',
+    highlights: [
+      'Building an agent orchestration system with CLI and UI layers for bounded coding tasks between worker agents and reviewer agents.',
+      'Implemented role separation across language models, with stronger models for planning and review and lighter models for implementation and analysis.',
+      'Implemented review-gated execution loops with durable run state in Redis, human-in-the-loop controls, and integrations with the Perplexity API and the GitHub API.',
+    ],
+    technologies: ['TypeScript', 'Fastify', 'BullMQ', 'Redis'],
+    category: 'AI systems',
+    date: '2026 – Present',
+    links: {},
+  },
+  {
+    id: 'whisper',
+    title: 'Greek Whisper',
+    description:
+      'Preparing OpenAI Whisper for Greek speech, intended for an educational application.',
+    highlights: [
+      'Preparing fine-tuning of OpenAI Whisper for the Greek language.',
+      'The intended use is an educational application.',
+    ],
+    technologies: ['Python', 'OpenAI Whisper'],
+    category: 'Machine learning',
+    date: '2026 – Present',
+    links: {},
+  },
+  {
+    id: 'football',
+    title: 'Football Analytics Platform',
+    description:
+      'A research platform that reconciles free football data sources into one shared schema.',
+    highlights: [
+      'Combining free football data sources and reconciling records into a shared schema for teams, competitions, matches, markets, and odds providers.',
+      'Built the initial data-ingestion layer in Python with FastAPI, PostgreSQL (SQL), and Docker, and assessed source selection, free-tier limits, collection reliability, and data availability.',
+      'Designed a specialised-model and final-model prediction workflow that remains planned or experimental; no custom model has been trained or fine-tuned.',
+    ],
+    technologies: ['Python', 'FastAPI', 'PostgreSQL', 'Docker'],
+    category: 'Data engineering',
+    date: '2026 – Present',
+    links: {},
+  },
+  {
+    id: 'corehouse',
+    title: 'Corehouse Pilates Studio',
+    description:
+      'A live marketing and booking platform, delivered for a real client.',
+    highlights: [
+      'Worked with the studio owner through interviews and prototypes to gather requirements and turn business needs into clear specifications.',
+      'Delivered a live marketing and booking platform for the studio.',
+      'Iterated with the client through design, testing, feedback, and refinement.',
+    ],
+    technologies: ['Client delivery', 'Requirements', 'Web platform'],
+    category: 'Client work',
+    date: '2026',
+    links: { live: 'https://corehousepilatescy.com' },
+  },
+  {
+    id: 'slj',
+    title: 'Standing Long Jump Prediction',
+    description:
+      'From raw sensor and video data to a jump-distance estimate, with an interface for the full workflow.',
+    highlights: [
+      'A visual and technical showcase of the system developed during the Humeral internship.',
+      'Covers sensor signals, event timing, feature extraction and regression for jump length.',
+    ],
+    technologies: ['Python', 'TensorFlow', 'scikit-learn'],
+    category: 'Machine learning',
+    date: '2025',
+    links: { github: 'https://github.com/Nektarios-I/SLJ_Prediction_Showcase' },
+  },
+  {
+    id: 'cmj',
+    title: 'Counter-Movement Jump Models',
+    description:
+      'A regression workflow that predicts jump outcome from biomechanical features.',
+    highlights: [
+      'Lasso feature selection, grid search with cross-validation, and a comparison of several regression models.',
+      'Published with synthetic sample data, because the original athlete measurements are private.',
+    ],
+    technologies: ['Python', 'scikit-learn', 'Jupyter'],
+    category: 'Machine learning',
+    date: '2024',
+    links: { github: 'https://github.com/Nektarios-I/CMJ_ML_Prediction' },
+  },
+  {
+    id: 'kouppi',
+    title: 'Kouppi',
+    description:
+      'A multiplayer web version of the Kouppi card game, with real-time rooms and spectators.',
+    highlights: [
+      'Single-player and real-time multiplayer modes over Socket.IO, with lobbies, chat and spectators.',
+      'Monorepo with a shared, tested game core and typed messages between client and server.',
+    ],
+    technologies: ['TypeScript', 'Next.js', 'Socket.IO'],
+    category: 'Web',
+    date: '2025',
+    links: {
+      live: 'https://kouppi-web.vercel.app',
+      github: 'https://github.com/Nektarios-I/Kouppi',
+    },
+  },
+];
+
+export const SKILLS: SkillGroup[] = [
+  { category: 'Programming', skills: ['Python', 'Java', 'C', 'SQL'] },
+  {
+    category: 'Machine Learning',
+    skills: [
+      'Feature engineering',
+      'Regression',
+      'Model evaluation',
+      'Computer vision',
+      'TensorFlow',
+      'scikit-learn',
+    ],
+  },
+  {
+    category: 'Signal & Data Analysis',
+    skills: [
+      'Signal processing',
+      'Sensor data analysis',
+      'Video data analysis',
+      'Data visualisation',
+    ],
+  },
+  {
+    category: 'Data & Systems',
+    skills: [
+      'Data ingestion',
+      'Schema design',
+      'PostgreSQL',
+      'REST APIs',
+      'Microsoft Fabric',
+      'Power BI',
+    ],
+  },
+  {
+    category: 'Research Methods',
+    skills: ['Experimental design', 'Technical reporting'],
+  },
+  {
+    category: 'Knowledge Representation',
+    skills: ['Ontologies', 'Tuple-generating dependencies', 'Chase reasoning'],
+  },
+];

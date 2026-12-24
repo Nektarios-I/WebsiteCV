@@ -1,146 +1,66 @@
 # WebsiteCV
 
-Interactive CV and portfolio platform built with Next.js, TypeScript, and React Three Fiber.
+Interactive CV of Nektarios Ioannou, built with Next.js, TypeScript and React Three Fiber.
 
-**Live Site:** https://website-cv-rho.vercel.app
+**Live site:** https://website-cv-rho.vercel.app
 
-## Overview
+| Page         | What it is                                                             |
+| ------------ | ---------------------------------------------------------------------- |
+| `/`          | Short introduction and links to everything else                        |
+| `/cv`        | The full CV on one page, with a PDF download                           |
+| `/immersive` | A 3D desk. Each object opens a part of the CV. There is a sleeping cat |
+| `/gallery`   | A 3D museum. Walk a robot between rooms and open the framed works      |
 
-WebsiteCV presents a professional profile through multiple UX modes, from a clean traditional CV layout to immersive 3D exploration. The objective is to combine high-signal content for recruiters with technically strong implementation quality for engineering review.
+![The desk](./public/previews/desk.webp)
 
-This repository is also part of an agent-assisted learning experiment: fast iterative delivery ("vibe coding") guided by disciplined engineering practices.
+![The gallery](./public/previews/gallery.webp)
 
-## Why This Project
+## Updating the content
 
-- Recruiter-friendly presentation with clear, readable career information.
-- Technical depth through modern architecture, typed data flow, and test tooling.
-- Multi-mode UX that demonstrates product thinking, frontend engineering, and performance-aware rendering.
+All text lives in [`site.config.ts`](./site.config.ts). Every page and both 3D scenes read from it, so an edit there changes the whole site.
 
-## Experience Modes
+The PDF is `public/Nektarios_Ioannou_CV.pdf`. Replace the file to update it, and leave the phone number out because the file is public.
 
-### Home Hub
-
-The Home Hub is the single entry point and mode selector, helping users quickly choose between concise and immersive views.
-
-![Home hub screenshot](./photo/WebsiteCVHomePage.JPG)
-
-### Minimalist Mode
-
-A clean CV view designed for fast scanning during recruiter review, with strong hierarchy and low interaction overhead.
-
-![Minimalist mode screenshot](./photo/WebsiteCVMinimalist.JPG)
-
-### Interactive Mode
-
-A richer UI experience for deeper exploration of profile details and project content, using modular components and meaningful motion.
-
-![Interactive mode screenshot](./photo/WebsiteCVInteractive.JPG)
-
-### Gallery Mode
-
-An immersive 3D portfolio environment powered by React Three Fiber, designed to showcase projects in a memorable and technically advanced format.
-
-![Gallery mode screenshot](./photo/WebsiteCVGalleryA.JPG)
-
-## Architecture
-
-```mermaid
-flowchart TD
-	A[App Router - Next.js] --> B[Mode Registry]
-	B --> C[Minimalist Mode]
-	B --> D[Interactive Mode]
-	B --> E[3D Gallery Mode]
-	A --> F[Data Layer - JSON and Config]
-	F --> C
-	F --> D
-	F --> E
-	A --> G[SEO and Metadata]
-```
-
-### Architecture Notes
-
-- App Router organizes route-level boundaries for each user experience mode.
-- Mode registry enables clear extension points for future presentation styles.
-- Centralized config and JSON data keep content separate from rendering logic.
-- SEO and metadata are handled as first-class concerns for discoverability.
-
-## Tech Stack
-
-- Next.js 16 (App Router)
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- React Three Fiber / Drei / Three.js
-- Zustand
-- Framer Motion
-- Vitest + Playwright
-
-## Engineering Principles
-
-- Separation of concerns across routes, modes, data, and reusable components.
-- Incremental implementation in small safe milestones.
-- Precision-first changes with verification after each meaningful step.
-- Maintainable structure designed for extension (new modes, content sections, and visuals).
-
-## Hiring Manager Notes
-
-- Strong TypeScript-first setup and explicit structure across application layers.
-- Modern frontend stack including App Router, state management, and 3D rendering pipeline.
-- Built-in quality tooling: linting, type checks, unit tests, and end-to-end tests.
-- Practical CI/CD alignment via Vercel production deployments from `main`.
-
-## Project Structure
+## Structure
 
 ```text
+site.config.ts        All CV content
 src/
-	app/            # Routes and top-level pages
-	components/     # Shared UI and feature components
-	data/           # CV, projects, and skills data
-	hooks/          # Reusable React hooks
-	lib/            # Utilities and shared constants
-	modes/          # Mode implementations (A, B, C)
-	stores/         # State management
-	types/          # TypeScript types
+  app/                Pages, metadata and sitemap
+  components/
+    cv/               CV sections, shared by the page and both 3D scenes
+    three/            Shared 3D helpers: textures, sculpting, panel, loading
+  modes/
+    desk/             The 3D desk
+    gallery/          The 3D museum
+  lib/  hooks/        Small helpers
+e2e/                  Browser tests
 ```
 
-## Getting Started
+How the 3D works:
 
-### Prerequisites
+- Nearly everything is made in code when the page opens: textures are drawn on a canvas and the cat is sculpted from a distance function. The only model file is the gallery robot, by [Quaternius](https://quaternius.com) (CC0).
+- The gallery has no physics engine. `plan.ts` holds the floor plan and `walk.ts` decides where you can stand and where the camera fits.
+- Effects turn themselves off on phones and slow graphics cards. Visitors without WebGL are sent to the CV page.
 
-- Node.js 20+
-- pnpm 10+
+## Development
 
-### Install and Run
+Needs Node.js 20 or newer and pnpm 10.
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev          # http://localhost:3000
 ```
 
-Open http://localhost:3000
-
-## Scripts
+Checks:
 
 ```bash
-pnpm dev            # Start development server
-pnpm build          # Create production build
-pnpm start          # Run production server
-pnpm lint           # Run ESLint
-pnpm type-check     # Run TypeScript checks
-pnpm test           # Run unit tests in watch mode
-pnpm test:run       # Run unit tests once
-pnpm test:e2e       # Run Playwright end-to-end tests
+pnpm type-check
+pnpm lint
+pnpm test:run     # unit tests
+pnpm build && pnpm test:e2e   # browser tests on the built site
 ```
 
 ## Deployment
 
-Production deployment is configured via Vercel and connected to the repository.
-
-- Production URL: https://website-cv-rho.vercel.app
-- New commits to `main` trigger automatic production deployments.
-
-## Credits
-
-Created and maintained by Nektarios Ioannou.
-
-Special focus of this project: blending fast creative iteration with high-quality engineering standards.
+Vercel deploys every push to `main` to production.

@@ -5,5 +5,3 @@ Allow: /
 # Sitemap location
 Sitemap: https://website-cv-rho.vercel.app/sitemap.xml
 
-# Disallow admin or internal routes (none currently)
-# Disallow: /api/

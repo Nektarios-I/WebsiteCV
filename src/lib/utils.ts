@@ -1,45 +1,42 @@
 import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
-/**
- * Merge Tailwind CSS classes with proper conflict resolution.
- * Combines clsx for conditional classes with tailwind-merge for deduplication.
- *
- * @example
- * cn('px-4 py-2', isActive && 'bg-blue-500', 'px-6')
- * // => 'py-2 px-6 bg-blue-500' (px-4 is overridden by px-6)
- */
+/** Merges Tailwind classes; later classes win over conflicting earlier ones. */
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
 
-/**
- * Format a date string into a human-readable format.
- * Returns the original string unchanged if it is not a parseable date
- * (e.g. sentinel values like "Present" or "Current").
- */
-export function formatDate(
-  date: string | Date,
-  options?: Intl.DateTimeFormatOptions,
-): string {
-  // Guard: return sentinel strings (e.g. "Present") as-is
-  if (typeof date === 'string') {
-    const parsed = new Date(date);
-    if (isNaN(parsed.getTime())) return date;
-  }
-  const defaultOptions: Intl.DateTimeFormatOptions = {
-    year: 'numeric',
-    month: 'long',
-    ...options,
-  };
-  return new Intl.DateTimeFormat('en-US', defaultOptions).format(
-    typeof date === 'string' ? new Date(date) : date,
-  );
-}
+const MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
 
 /**
- * Safely access a potentially undefined value with a fallback.
+ * "2026-06" becomes "Jun 2026"; anything else ("Present", "Summer 2024",
+ * "2026") is returned unchanged. Works on the text itself rather than `Date`,
+ * which would shift the month in time zones west of UTC.
  */
-export function fallback<T>(value: T | undefined | null, defaultValue: T): T {
-  return value ?? defaultValue;
+export function formatDate(date: string): string {
+  const match = /^(\d{4})-(\d{2})$/.exec(date);
+  if (!match) return date;
+  const month = MONTHS[Number(match[2]) - 1];
+  return month ? `${month} ${match[1]}` : date;
+}
+
+/** Formats a start/end pair; either side may be missing. */
+export function formatRange(start?: string, end?: string): string {
+  return [start, end]
+    .filter((d): d is string => Boolean(d))
+    .map(formatDate)
+    .join(' – ');
 }
