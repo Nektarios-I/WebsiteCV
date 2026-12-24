@@ -241,6 +241,7 @@ export default function DeskScene() {
     <SceneBoundary>
       <Canvas
         shadows="percentage"
+        frameloop={ready ? 'always' : 'never'}
         dpr={[1, effects ? 1.75 : 1.5]}
         camera={{
           fov: 40,
@@ -265,7 +266,7 @@ export default function DeskScene() {
           <Devices />
           <Decor />
           <Cat position={[0.98, 0.01, -1]} rotation={[0, 0.05, 0]} />
-          <SceneReady onReady={onReady} />
+          <SceneReady effects={effects} onReady={onReady} />
         </Suspense>
         {effects && (
           <EffectComposer multisampling={0}>

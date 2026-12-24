@@ -95,6 +95,7 @@ export default function GalleryScene() {
     <SceneBoundary>
       <Canvas
         shadows="percentage"
+        frameloop={ready ? 'always' : 'never'}
         style={{ touchAction: 'none' }}
         dpr={[1, effects ? 1.75 : 1.5]}
         camera={{ fov: 48, near: 0.08, far: 60, position: [0, 2.2, 5.7] }}
@@ -113,7 +114,7 @@ export default function GalleryScene() {
           <Works />
           <Furnishings />
           <Visitor />
-          <SceneReady onReady={onReady} />
+          <SceneReady effects={effects} onReady={onReady} />
         </Suspense>
         {effects && (
           <EffectComposer multisampling={0}>

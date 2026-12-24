@@ -11,6 +11,13 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <>
+      {/* Start fetching the robot together with the code that needs it. */}
+      <link
+        rel="preload"
+        href="/models/Robot.fbx"
+        as="fetch"
+        crossOrigin="anonymous"
+      />
       <h1 className="sr-only">{PERSONAL.name}: the gallery</h1>
       <GalleryLoader />
     </>
