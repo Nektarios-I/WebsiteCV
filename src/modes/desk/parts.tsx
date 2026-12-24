@@ -135,7 +135,7 @@ export function Hotspot({
             onPointerEnter={() => setHovered(true)}
             onPointerLeave={() => setHovered(false)}
             className={cn(
-              'hidden rounded-full border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:block',
+              'short:hidden hidden rounded-full border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:block',
               hovered
                 ? 'border-accent bg-accent text-accent-foreground'
                 : 'border-border bg-background/90 text-foreground',

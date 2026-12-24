@@ -22,16 +22,7 @@ const config = {
     'scope-enum': [
       1,
       'always',
-      [
-        'hub',
-        'mode-a',
-        'mode-b',
-        'ui',
-        'data',
-        'config',
-        'docs',
-        'deps',
-      ],
+      ['hub', 'mode-a', 'mode-b', 'ui', 'data', 'config', 'docs', 'deps'],
     ],
     'subject-case': [2, 'never', ['upper-case', 'pascal-case', 'start-case']],
     'header-max-length': [2, 'always', 100],

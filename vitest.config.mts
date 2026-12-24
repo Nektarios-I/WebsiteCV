@@ -19,11 +19,7 @@ export default defineConfig({
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     coverage: {
       reporter: ['text', 'json', 'html'],
-      exclude: [
-        'node_modules/',
-        'src/**/*.d.ts',
-        '**/*.config.{ts,js}',
-      ],
+      exclude: ['node_modules/', 'src/**/*.d.ts', '**/*.config.{ts,js}'],
     },
   },
   resolve: {

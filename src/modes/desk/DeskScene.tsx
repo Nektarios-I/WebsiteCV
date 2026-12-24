@@ -24,6 +24,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 import { SectionContent } from '@/components/cv/details';
+import { freeArea, PHONE_QUERY } from '@/components/three/layout';
 import { SceneBoundary } from '@/components/three/SceneBoundary';
 import { SceneReady } from '@/components/three/SceneReady';
 import type { Vec3 } from '@/components/three/sculpt';
@@ -33,16 +34,13 @@ import {
   SidePanel,
 } from '@/components/three/SceneUi';
 import { useMediaQuery, useReducedMotion } from '@/hooks';
-import { SECTIONS } from '@/lib/constants';
+import { POSTERS, SECTIONS } from '@/lib/constants';
 
 import { Cat } from './objects/Cat';
 import { Decor } from './objects/Decor';
 import { Desk, Devices } from './objects/Devices';
 import { Shell } from './objects/Shell';
 import { HOME_VIEW, useDeskStore, VIEWS } from './store';
-
-const PANEL_WIDTH = 496;
-const SHEET = 0.62;
 
 /** Moves the camera to the open section and keeps it clear of the panel. */
 function CameraRig() {
@@ -59,14 +57,14 @@ function CameraRig() {
     const target = new THREE.Vector3(...view.target);
     const offset = new THREE.Vector3(...view.position).sub(target);
 
-    const wide = size.width >= 1024;
-    const free = section && wide ? size.width - PANEL_WIDTH : size.width;
-    const visible = section && !wide ? size.height * (1 - SHEET) : size.height;
+    const area = section
+      ? freeArea(size.width, size.height)
+      : { side: true, ...size };
     // Step back when the free area is narrow, so the object still fits.
-    const aspect = free / size.height;
+    const aspect = area.width / size.height;
     offset.multiplyScalar(
       section
-        ? Math.max(1, 1.05 / aspect, wide ? 1 : 1.3)
+        ? Math.max(1, 1.05 / aspect, area.side ? 1 : 1.3)
         : Math.min(1.5, Math.max(1, 1.3 / aspect)),
     );
 
@@ -84,8 +82,8 @@ function CameraRig() {
       (2 * offset.length() * Math.tan(THREE.MathUtils.degToRad(20))) /
       size.height;
     void c.setFocalOffset(
-      ((size.width - free) / 2) * worldPerPixel,
-      ((size.height - visible) / 2) * worldPerPixel,
+      ((size.width - area.width) / 2) * worldPerPixel,
+      ((size.height - area.height) / 2) * worldPerPixel,
       0,
       animate,
     );
@@ -202,12 +200,12 @@ function Dock() {
   if (section) return null;
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-3 p-4">
-      <p className="text-foreground/80 text-sm [text-shadow:0_1px_4px_#000]">
+      <p className="short:hidden text-foreground/80 text-sm [text-shadow:0_1px_4px_#000]">
         Drag to look around. Pick an object to read more.
       </p>
       <nav
         aria-label="Sections"
-        className="border-border bg-background/90 pointer-events-auto grid grid-cols-3 rounded-xl border p-1 sm:hidden"
+        className="border-border bg-background/90 short:grid short:grid-cols-6 pointer-events-auto grid grid-cols-3 rounded-xl border p-1 sm:hidden"
       >
         {SECTIONS.map(({ id, label }) => (
           <button
@@ -227,7 +225,7 @@ function Dock() {
 export default function DeskScene() {
   const [ready, setReady] = useState(false);
   const [slow, setSlow] = useState(false);
-  const small = useMediaQuery('(max-width: 767px)');
+  const small = useMediaQuery(PHONE_QUERY);
   const { section, close } = useDeskStore();
   const effects = !small && !slow;
   const onReady = useCallback(() => setReady(true), []);
@@ -250,14 +248,21 @@ export default function DeskScene() {
           position: [...HOME_VIEW.position],
         }}
         gl={{
-          antialias: !effects,
+          // Also needed with effects: they may be switched off later.
+          antialias: true,
           powerPreference: 'high-performance',
           // Same look with and without post-processing.
           toneMapping: THREE.AgXToneMapping,
         }}
       >
         <color attach="background" args={['#0c0e11']} />
-        <PerformanceMonitor flipflops={2} onDecline={() => setSlow(true)} />
+        {/* Not while loading: that is slow on every device. */}
+        {ready && (
+          <PerformanceMonitor
+            bounds={() => [35, 60]}
+            onDecline={() => setSlow(true)}
+          />
+        )}
         <CameraRig />
         <Suspense fallback={null}>
           <Lights />
@@ -284,7 +289,7 @@ export default function DeskScene() {
           </EffectComposer>
         )}
       </Canvas>
-      <LoadingScreen done={ready} />
+      <LoadingScreen done={ready} poster={POSTERS.desk} />
       <SceneHeader />
       {ready && <Dock />}
       <SidePanel id={section} title={title} onClose={close}>

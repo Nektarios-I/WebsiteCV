@@ -14,7 +14,7 @@ export default function GalleryPage() {
       {/* Start fetching the robot together with the code that needs it. */}
       <link
         rel="preload"
-        href="/models/Robot.fbx"
+        href="/models/robot.glb"
         as="fetch"
         crossOrigin="anonymous"
       />

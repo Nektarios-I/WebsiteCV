@@ -24,6 +24,30 @@ async function sceneReady(page: Page) {
   await expect(page.getByRole('status')).toHaveCount(0, { timeout: 30_000 });
 }
 
+/** Pairs of visible controls that cover each other. */
+function overlaps(page: Page) {
+  return page.evaluate(() => {
+    const items = [...document.querySelectorAll('a, button, p')]
+      .map((el) => ({
+        name: el.textContent?.trim() ?? '',
+        box: el.getBoundingClientRect(),
+      }))
+      .filter(({ box }) => box.width > 1 && box.height > 1);
+    return items.flatMap((a, i) =>
+      items
+        .slice(i + 1)
+        .filter(
+          (b) =>
+            a.box.left < b.box.right - 1 &&
+            b.box.left < a.box.right - 1 &&
+            a.box.top < b.box.bottom - 1 &&
+            b.box.top < a.box.bottom - 1,
+        )
+        .map((b) => `${a.name} / ${b.name}`),
+    );
+  });
+}
+
 test('home page introduces the person and links to every view', async ({
   page,
 }) => {
@@ -70,9 +94,18 @@ test('desk opens and closes a section', async ({ page }) => {
   const problems = watch(page);
   await page.goto('/immersive');
   await sceneReady(page);
+  for (const name of ['About', 'Experience', 'Projects', 'Skills']) {
+    await expect(page.getByRole('button', { name })).toBeVisible();
+  }
+  expect(await overlaps(page)).toEqual([]);
   await page.getByRole('button', { name: 'Projects' }).click();
   const panel = page.getByRole('dialog', { name: 'Projects' });
   await expect(panel).toContainText(PROJECTS[0]!.title);
+  // Enough of the panel is on screen to read, whatever way the phone is held.
+  const { height } = page.viewportSize()!;
+  await expect
+    .poll(async () => (await panel.boundingBox())!.height)
+    .toBeGreaterThan(height * 0.6);
   await page.keyboard.press('Escape');
   await expect(panel).toHaveCount(0);
   expect(problems).toEqual([]);
@@ -82,6 +115,7 @@ test('gallery map jumps to a room and opens a work', async ({ page }) => {
   const problems = watch(page);
   await page.goto('/gallery');
   await sceneReady(page);
+  expect(await overlaps(page)).toEqual([]);
   await page.getByRole('button', { name: 'Map' }).click();
   await page.getByRole('button', { name: 'Skills', exact: true }).click();
   await page.waitForTimeout(800);

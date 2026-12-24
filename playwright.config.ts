@@ -29,6 +29,11 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'phone', use: { ...devices['Pixel 7'] } },
+    { name: 'sideways', use: { ...devices['Pixel 7 landscape'] } },
+    {
+      name: 'tablet',
+      use: { viewport: { width: 820, height: 1180 }, hasTouch: true },
+    },
   ],
   webServer: process.env.BASE_URL
     ? undefined

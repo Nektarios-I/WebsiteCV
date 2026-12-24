@@ -25,3 +25,9 @@ export const SOCIAL_LINKS = [
 ] as const;
 
 export const SITE = SITE_CONFIG;
+
+/** Pictures of the 3D scenes: on the home page and while they load. */
+export const POSTERS = {
+  desk: '/previews/desk.webp',
+  gallery: '/previews/gallery.webp',
+} as const;

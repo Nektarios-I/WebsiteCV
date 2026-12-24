@@ -146,7 +146,13 @@ export function Controls() {
         )}
       </div>
 
-      <div className="absolute inset-x-4 bottom-36 flex justify-center sm:bottom-4">
+      <div
+        className={cn(
+          'short:bottom-4 absolute inset-x-4 bottom-36 flex justify-center lg:bottom-4',
+          // Between the two header buttons, where a sideways phone has room.
+          !work && 'short:inset-x-40 short:top-4 short:bottom-auto',
+        )}
+      >
         {work ? (
           <button
             type="button"

@@ -155,7 +155,7 @@ export const PROJECTS: ProjectEntry[] = [
     technologies: ['TypeScript', 'Fastify', 'BullMQ', 'Redis'],
     category: 'AI systems',
     date: '2026 – Present',
-    links: {},
+    links: { github: 'https://github.com/Nektarios-I/AgentsNetwork' },
   },
   {
     id: 'whisper',

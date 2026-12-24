@@ -5,21 +5,21 @@ import { PERSONAL } from '../../site.config';
 import { CvButton } from '@/components/cv/details';
 import { ArrowRight } from '@/components/Icons';
 import { SocialLinks } from '@/components/SocialLinks';
-import { ROUTES } from '@/lib/constants';
+import { POSTERS, ROUTES } from '@/lib/constants';
 
 const WORLDS = [
   {
     href: ROUTES.DESK,
     title: 'My desk',
     text: 'Look around a 3D workspace. Click an object to read about me.',
-    image: '/previews/desk.webp',
+    image: POSTERS.desk,
     alt: '3D room with a desk, monitors, a window at night and a sleeping cat',
   },
   {
     href: ROUTES.GALLERY,
     title: 'The gallery',
     text: 'Walk a robot through a small museum of my projects and experience.',
-    image: '/previews/gallery.webp',
+    image: POSTERS.gallery,
     alt: '3D museum hall with framed projects on the walls',
   },
 ];

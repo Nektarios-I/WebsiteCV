@@ -17,10 +17,12 @@ import {
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
+import { PHONE_QUERY } from '@/components/three/layout';
 import { SceneReady } from '@/components/three/SceneReady';
 import { SceneBoundary } from '@/components/three/SceneBoundary';
 import { LoadingScreen, SceneHeader } from '@/components/three/SceneUi';
 import { useMediaQuery } from '@/hooks';
+import { POSTERS } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 
 import { Building } from './Building';
@@ -83,7 +85,7 @@ function Lights() {
 export default function GalleryScene() {
   const [ready, setReady] = useState(false);
   const [slow, setSlow] = useState(false);
-  const small = useMediaQuery('(max-width: 767px)');
+  const small = useMediaQuery(PHONE_QUERY);
   const jumping = useGalleryStore((s) => s.jumpTo !== null);
   const reset = useGalleryStore((s) => s.reset);
   const effects = !small && !slow;
@@ -100,14 +102,21 @@ export default function GalleryScene() {
         dpr={[1, effects ? 1.75 : 1.5]}
         camera={{ fov: 48, near: 0.08, far: 60, position: [0, 2.2, 5.7] }}
         gl={{
-          antialias: !effects,
+          // Also needed with effects: they may be switched off later.
+          antialias: true,
           powerPreference: 'high-performance',
           toneMapping: THREE.AgXToneMapping,
           toneMappingExposure: 1.15,
         }}
       >
         <color attach="background" args={['#cfcac0']} />
-        <PerformanceMonitor flipflops={2} onDecline={() => setSlow(true)} />
+        {/* Not while loading: that is slow on every device. */}
+        {ready && (
+          <PerformanceMonitor
+            bounds={() => [35, 60]}
+            onDecline={() => setSlow(true)}
+          />
+        )}
         <Suspense fallback={null}>
           <Lights />
           <Building />
@@ -138,7 +147,7 @@ export default function GalleryScene() {
           jumping ? 'opacity-100' : 'opacity-0',
         )}
       />
-      <LoadingScreen done={ready} />
+      <LoadingScreen done={ready} poster={POSTERS.gallery} />
       <SceneHeader />
       {ready && <Controls />}
       <Panels />

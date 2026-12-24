@@ -6,6 +6,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
+import { freeArea } from '@/components/three/layout';
 import { useReducedMotion } from '@/hooks';
 
 import { EXHIBITS, HEIGHT, onWall, ROOMS } from './plan';
@@ -17,8 +18,6 @@ import { EYE_LINE } from './Works';
 const WALK = 3.2;
 const RUN = 5.4;
 const LOOK_HEIGHT = 1.55;
-const PANEL_WIDTH = 496;
-const SHEET = 0.62;
 const FOV = 48;
 
 const damp = THREE.MathUtils.damp;
@@ -160,16 +159,18 @@ export function Visitor() {
     let smooth = 14;
     if (work) {
       const p = onWall(work.room, work.wall, work.along);
-      const wide = size.width >= 1024;
-      const freeW = wide ? size.width - PANEL_WIDTH : size.width;
-      const freeH = wide ? size.height : size.height * (1 - SHEET);
+      const area = freeArea(size.width, size.height);
       const tan = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
-      const fit = (work.width * 1.3 * 1.2) / Math.min(freeH, freeW * 1.1);
+      const fit =
+        (work.width * 1.3 * 1.2) / Math.min(area.height, area.width * 1.1);
       // Stay inside the room, even if a phone then crops the frame a little.
-      const distance = Math.min(wide ? 4.6 : 6, (fit * size.height) / 2 / tan);
+      const distance = Math.min(
+        area.side ? 4.6 : 6,
+        (fit * size.height) / 2 / tan,
+      );
       const perPixel = (2 * distance * tan) / size.height;
-      const side = ((size.width - freeW) / 2) * perPixel;
-      const down = ((size.height - freeH) / 2) * perPixel;
+      const side = ((size.width - area.width) / 2) * perPixel;
+      const down = ((size.height - area.height) / 2) * perPixel;
       const y = Math.max(0.15, EYE_LINE + 0.1 - down);
       // Sideways along the wall, so the work sits in the free part.
       look.set(p.x + p.nz * side, y, p.z - p.nx * side);
