@@ -21,7 +21,6 @@ import { PHONE_QUERY } from '@/components/three/layout';
 import { SceneReady } from '@/components/three/SceneReady';
 import { SceneBoundary } from '@/components/three/SceneBoundary';
 import { LoadingScreen, SceneHeader } from '@/components/three/SceneUi';
-import { useMediaQuery } from '@/hooks';
 import { POSTERS } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 
@@ -85,10 +84,11 @@ function Lights() {
 export default function GalleryScene() {
   const [ready, setReady] = useState(false);
   const [slow, setSlow] = useState(false);
-  const small = useMediaQuery(PHONE_QUERY);
   const jumping = useGalleryStore((s) => s.jumpTo !== null);
   const reset = useGalleryStore((s) => s.reset);
-  const effects = !small && !slow;
+  // Fixed for the visit: switching post-processing on or off makes the browser
+  // rebuild every material, which freezes the page for seconds.
+  const [effects] = useState(() => !window.matchMedia(PHONE_QUERY).matches);
   const onReady = useCallback(() => setReady(true), []);
 
   useEffect(() => reset, [reset]);
@@ -99,11 +99,10 @@ export default function GalleryScene() {
         shadows="percentage"
         frameloop={ready ? 'always' : 'never'}
         style={{ touchAction: 'none' }}
-        dpr={[1, effects ? 1.75 : 1.5]}
+        dpr={[1, slow ? 1 : 1.5]}
         camera={{ fov: 48, near: 0.08, far: 60, position: [0, 2.2, 5.7] }}
         gl={{
-          // Also needed with effects: they may be switched off later.
-          antialias: true,
+          antialias: !effects,
           powerPreference: 'high-performance',
           toneMapping: THREE.AgXToneMapping,
           toneMappingExposure: 1.15,
@@ -127,14 +126,23 @@ export default function GalleryScene() {
         </Suspense>
         {effects && (
           <EffectComposer multisampling={0}>
-            <N8AO
-              aoRadius={0.6}
-              distanceFalloff={0.8}
-              intensity={2}
-              quality="medium"
-              halfRes
-            />
-            <Bloom intensity={0.25} luminanceThreshold={1.2} mipmapBlur />
+            {/* A slow graphics card only loses the costly effects. */}
+            {slow ? (
+              <></>
+            ) : (
+              <N8AO
+                aoRadius={0.6}
+                distanceFalloff={0.8}
+                intensity={2}
+                quality="medium"
+                halfRes
+              />
+            )}
+            {slow ? (
+              <></>
+            ) : (
+              <Bloom intensity={0.25} luminanceThreshold={1.2} mipmapBlur />
+            )}
             <ToneMapping />
             <Vignette offset={0.3} darkness={0.3} />
             <SMAA />

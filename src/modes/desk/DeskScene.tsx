@@ -33,7 +33,7 @@ import {
   SceneHeader,
   SidePanel,
 } from '@/components/three/SceneUi';
-import { useMediaQuery, useReducedMotion } from '@/hooks';
+import { useReducedMotion } from '@/hooks';
 import { POSTERS, SECTIONS } from '@/lib/constants';
 
 import { Cat } from './objects/Cat';
@@ -225,9 +225,10 @@ function Dock() {
 export default function DeskScene() {
   const [ready, setReady] = useState(false);
   const [slow, setSlow] = useState(false);
-  const small = useMediaQuery(PHONE_QUERY);
   const { section, close } = useDeskStore();
-  const effects = !small && !slow;
+  // Fixed for the visit: switching post-processing on or off makes the browser
+  // rebuild every material, which freezes the page for seconds.
+  const [effects] = useState(() => !window.matchMedia(PHONE_QUERY).matches);
   const onReady = useCallback(() => setReady(true), []);
 
   // Leaving the page should not reopen the last panel on return.
@@ -240,7 +241,7 @@ export default function DeskScene() {
       <Canvas
         shadows="percentage"
         frameloop={ready ? 'always' : 'never'}
-        dpr={[1, effects ? 1.75 : 1.5]}
+        dpr={[1, slow ? 1 : 1.5]}
         camera={{
           fov: 40,
           near: 0.05,
@@ -248,8 +249,7 @@ export default function DeskScene() {
           position: [...HOME_VIEW.position],
         }}
         gl={{
-          // Also needed with effects: they may be switched off later.
-          antialias: true,
+          antialias: !effects,
           powerPreference: 'high-performance',
           // Same look with and without post-processing.
           toneMapping: THREE.AgXToneMapping,
@@ -275,14 +275,23 @@ export default function DeskScene() {
         </Suspense>
         {effects && (
           <EffectComposer multisampling={0}>
-            <N8AO
-              aoRadius={0.35}
-              distanceFalloff={0.6}
-              intensity={2.2}
-              quality="low"
-              halfRes
-            />
-            <Bloom intensity={0.35} luminanceThreshold={1.1} mipmapBlur />
+            {/* A slow graphics card only loses the costly effects. */}
+            {slow ? (
+              <></>
+            ) : (
+              <N8AO
+                aoRadius={0.35}
+                distanceFalloff={0.6}
+                intensity={2.2}
+                quality="low"
+                halfRes
+              />
+            )}
+            {slow ? (
+              <></>
+            ) : (
+              <Bloom intensity={0.35} luminanceThreshold={1.1} mipmapBlur />
+            )}
             <ToneMapping />
             <Vignette offset={0.25} darkness={0.35} />
             <SMAA />
