@@ -29,6 +29,27 @@
 - **No physics engine.** A floor plan decides where the robot can stand and where the camera fits.
 - **Adapts to the device.** Effects switch off on phones and slow graphics cards.
 
+## What is inside
+
+| View | What you can do |
+|---|---|
+| **CV** | Read everything on one page, or download the PDF |
+| **Desk** | Open six parts of the CV by clicking objects: about, experience, projects, skills, education and contact |
+| **Gallery** | Visit five rooms: lobby, projects, experience, skills and education. A map jumps straight to any room |
+
+## Making 3D work for everyone
+
+A portfolio is no use if it does not open, so most of the work went into the cases where 3D usually fails.
+
+- **Fast start.** A picture of the scene is shown while the 3D view loads. The robot model was cut from 3.2 MB to 255 KB.
+- **Weak graphics cards.** Costly effects are dropped when the frame rate is low, without rebuilding the scene. The first version froze for about 7 seconds at that moment.
+- **Every screen.** Panels move to the side or the bottom to fit computers, tablets and phones, also held sideways.
+- **Less motion.** Visitors who ask their device for reduced motion get calmer scenes.
+
+## Tests that protect the details
+
+The robot cannot walk through a wall, even on a very slow frame. Every work in the gallery can be reached and none hangs across a door. Every CV entry appears in the gallery. No phone number is ever published. All of these are automated tests.
+
 ## Development
 
 Needs Node.js 20 or newer and pnpm 10.
